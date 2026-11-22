@@ -63,7 +63,10 @@ Resultado: `asistente.archivos.ArchivoProhibidoError: El archivo .env no se pued
 pytest
 ```
 
-Las 44 pruebas están en `tests/test_archivos.py`. Para revisar el estilo y la seguridad del código:
+Las 87 pruebas están en la carpeta `tests/`. Para ver cada prueba con su resultado, usa `pytest -v`. Las reglas,
+las tablas de casos y la revisión de las pruebas están en [registro_pruebas.md](registro_pruebas.md).
+
+Para revisar el estilo y la seguridad del código:
 
 ```bash
 ruff check .
@@ -81,15 +84,21 @@ La revisión de seguridad de la semana 6 está en [revision_seguridad.md](revisi
 asistente-pruebas-pedido/
 ├── asistente/
 │   ├── __init__.py
-│   └── archivos.py           HU-10: filtrar_envio y ArchivoProhibidoError
+│   ├── archivos.py           HU-10: filtrar_envio y ArchivoProhibidoError
+│   ├── ejecuciones.py        HU-09 y RNF-05: codigo_salida_ejecucion
+│   └── revisiones.py         HU-05 y HU-06: decidir y pruebas_para_enviar
 ├── tests/
-│   └── test_archivos.py      pruebas normales, de límite, de error y de abuso
+│   ├── conftest.py           datos sintéticos de una papelería de Neiva (fixtures)
+│   ├── test_archivos.py      pruebas de filtrar_envio, incluidas las de abuso
+│   ├── test_ejecuciones.py   pruebas de codigo_salida_ejecucion
+│   └── test_revisiones.py    pruebas de decidir y pruebas_para_enviar
 ├── .env.example              plantilla de variables de entorno, sin valores reales
 ├── .gitignore                ignora .env, bases de datos y el entorno virtual
 ├── bitacora_ia.md            decisiones sobre las sugerencias de la IA
 ├── LICENSE                   licencia MIT
 ├── pyproject.toml            configuración de ruff
 ├── pytest.ini                configuración de pytest
+├── registro_pruebas.md       reglas, tablas de casos y revisión de las pruebas
 ├── requirements.txt          dependencias para las pruebas
 ├── requirements-dev.txt      dependencias de desarrollo: ruff y pip-audit
 └── revision_seguridad.md     informe de revisión de código y seguridad

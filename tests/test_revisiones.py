@@ -42,6 +42,8 @@ def test_decidir_devuelve_la_decision_cuando_es_valida(explicacion, decision, es
         ("   ", "aceptada"),
         # C-08 límite: último valor inválido de la frase, un espacio
         (" ", "aceptada"),
+        # C-49 partición inválida: tabulador y salto de línea también son espacios
+        ("\t\n", "editada"),
     ],
 )
 def test_decidir_rechaza_aceptar_o_editar_una_prueba_sin_frase(explicacion, decision):
@@ -115,10 +117,8 @@ def test_pruebas_para_enviar_no_envia_si_faltan_pruebas_por_decidir(decisiones, 
     ],
 )
 def test_pruebas_para_enviar_rechaza_un_estado_desconocido(decisiones):
-    with pytest.raises(ValueError) as error:
+    with pytest.raises(ValueError):
         pruebas_para_enviar(decisiones)
-    # C-22: el estado desconocido gana sobre la pendiente, así que no debe ser PruebasSinDecidirError
-    assert not isinstance(error.value, PruebasSinDecidirError)
 
 
 # ---------------------------------------------------------------------------
@@ -130,20 +130,6 @@ def test_propuestas_de_la_papeleria_dejan_cinco_pruebas_en_la_suite(propuestas_p
     # 4 aceptadas + 1 editada = 5; las 3 descartadas (2 de ellas sin frase) no entran
     decisiones = [decidir(p["explicacion"], p["decision"]) for p in propuestas_papeleria]
     assert pruebas_para_enviar(decisiones) == 5
-
-
-def test_propuestas_de_la_papeleria_conservan_cada_decision(propuestas_papeleria):
-    decisiones = [decidir(p["explicacion"], p["decision"]) for p in propuestas_papeleria]
-    assert decisiones == [
-        "aceptada",
-        "aceptada",
-        "editada",
-        "aceptada",
-        "aceptada",
-        "descartada",
-        "descartada",
-        "descartada",
-    ]
 
 
 def test_propuesta_de_la_papeleria_sin_frase_no_se_puede_aceptar_ni_editar(

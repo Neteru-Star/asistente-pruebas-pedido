@@ -1,23 +1,11 @@
-"""Datos de prueba sintéticos: propuestas de pruebas para el módulo de pedidos de una papelería de Neiva.
+"""Datos de prueba sintéticos para las pruebas de revisiones.
 
-Todos los datos son inventados. Los clientes son ficticios («Cliente Prueba N») y los teléfonos siguen el
-patrón ficticio 300 000 000N. Los precios están en pesos colombianos (COP), sin decimales.
+Propuestas de pruebas para el módulo de pedidos de una papelería de Neiva (Huila). Todos los datos
+son inventados: el cliente es ficticio («Cliente Prueba 1»), su teléfono sigue el patrón ficticio
+300 000 000N y los precios están en pesos colombianos, sin decimales.
 """
 
 import pytest
-
-CLIENTES_FICTICIOS = [
-    {"nombre": "Cliente Prueba 1", "telefono": "300 000 0001", "ciudad": "Neiva, Huila"},
-    {"nombre": "Cliente Prueba 2", "telefono": "300 000 0002", "ciudad": "Neiva, Huila"},
-]
-
-PRODUCTOS_PAPELERIA = {
-    "cuaderno de diseño": 8500,
-    "lápiz HB": 1200,
-    "caja de colores para niño": 15900,
-    "resma de papel carta": 22000,
-    "marcador borrable": 3800,
-}
 
 PROPUESTAS_PAPELERIA = [
     {
@@ -80,12 +68,3 @@ def propuestas_sin_frase_aceptadas():
     """Dos propuestas sin frase que intentan entrar a la suite (aceptada y editada)."""
     return [dict(p) for p in PROPUESTAS_SIN_FRASE_ACEPTADAS]
 
-
-@pytest.fixture
-def clientes_ficticios():
-    return [dict(c) for c in CLIENTES_FICTICIOS]
-
-
-@pytest.fixture
-def productos_papeleria():
-    return dict(PRODUCTOS_PAPELERIA)

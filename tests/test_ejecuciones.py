@@ -82,3 +82,10 @@ def test_integracion_respeta_un_minimo_de_cobertura_distinto():
 def test_ejecucion_rechaza_datos_imposibles(total, fallidas, cobertura):
     with pytest.raises(ValueError):
         codigo_salida_ejecucion(total, fallidas, cobertura)
+
+
+def test_ejecucion_sin_pruebas_con_fallidas_es_imposible():
+    # C-48 partición inválida: 0 pruebas y 1 fallida. Agregado porque el error M6 (decidir
+    # «sin pruebas» antes de validar) no hacía fallar ninguna prueba.
+    with pytest.raises(ValueError):
+        codigo_salida_ejecucion(0, 1, 85.0)

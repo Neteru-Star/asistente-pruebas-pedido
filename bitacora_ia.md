@@ -157,12 +157,72 @@ Asistente usado: Claude Code (modelo Claude Opus 5.5), en modo agente, desde la 
   `pytest` (44 pruebas pasan), `ruff check .` (sin avisos) y `pip-audit` (sin vulnerabilidades).
 - **Commit relacionado:** merge de `revision/semana6` en `main`
 
+## Semana 7: suite de pruebas y registro de pruebas
+
+### Entrada 11
+
+- **Fecha:** 2026-11-21
+- **Prompt o sugerencia:** Prompt: «ahora tenemos que hacer esto», con la tarea de la semana 7 y la plantilla del
+  registro. El asistente propuso probar tres funciones nuevas con reglas de HU-05, HU-06 y HU-09 (`decidir`,
+  `pruebas_para_enviar` y `codigo_salida_ejecucion`) además de `filtrar_envio`, y diseñó las tablas de casos con
+  particiones, límites y tablas de decisión (C-01 a C-47). Antes de escribirlas me pidió decidir cuatro
+  ambigüedades de las reglas.
+- **Decisión:** Aceptada. Decidí las cuatro ambigüedades: «editada» sin frase también se bloquea, una frase con
+  solo espacios cuenta como vacía, una propuesta vacía devuelve 0 y una ejecución sin pruebas da código 1.
+- **Por qué:** Las funciones salen de los comandos `revisiones` y `ejecuciones` del diseño, así que respetan el
+  ADR. Las reglas de descuentos de la papelería son código de la aplicación, que la herramienta no modifica
+  (RNF-07). Las ambigüedades se decidieron antes de las pruebas, porque la regla es el oráculo.
+- **Verificación:** Comparé cada esperado de la tabla con el texto de HU-05, HU-06, HU-09 y RNF-05: por ejemplo,
+  C-13 da 8 por «acepto 7, edito 1 y descarto 2» y C-18 copia «faltan 3 pruebas por decidir». Las tablas se
+  guardaron antes de generar las pruebas.
+- **Commit relacionado:** 067bdca «Reglas y tablas de casos de las cuatro funciones (registro de pruebas)»
+
+### Entrada 12
+
+- **Fecha:** 2026-11-21
+- **Prompt o sugerencia:** Un agente de Claude Code generó las pruebas. Prompt (primera parte): «Actúa como
+  ingeniero de pruebas Python. [...] Contexto: lee SOLO el archivo registro_pruebas.md, sección 1. Tiene la regla
+  completa (el oráculo) y la tabla de casos (C-01 a C-39) de tres funciones. NO abras asistente/revisiones.py ni
+  asistente/ejecuciones.py: los esperados deben salir de la regla y de la tabla, nunca del código. [...] Tarea 1:
+  escribe las pruebas pytest en dos archivos nuevos: tests/test_revisiones.py (C-01 a C-22) y
+  tests/test_ejecuciones.py (C-23 a C-39). Requisitos: usa @pytest.mark.parametrize con un comentario por fila que
+  diga el Id del caso [...]; asserts con valores exactos y esperados fijos escritos a mano; nada de assert x is not
+  None ni de calcular el esperado con la misma lógica de la función; pytest.raises con el tipo de error exacto y,
+  cuando la regla da el mensaje, match con ese mensaje; pytest.approx si comparas decimales. [...] si una prueba
+  falla NO cambies su esperado para que pase: déjala como está y repórtala.»
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Las 15 pruebas cubrían los 39 casos con esperados de la regla, pero tenían una aserción redundante y
+  una prueba redundante, y la IA señaló dos dudas: si el tabulador cuenta como espacio (se agregó C-49) y un caso
+  sin cubrir con 0 pruebas. Al romper el código, el error M6 no hizo fallar ninguna prueba, y por eso se agregó
+  C-48. La revisión completa está en la sección 2 de [registro_pruebas.md](registro_pruebas.md).
+- **Verificación:** Revisé cada prueba con las tres preguntas. Introduje 14 errores a propósito, uno a la vez, y
+  todos hacen fallar al menos una prueba (sección 3 del registro). `pytest -v` pasa 87 pruebas y ningún esperado
+  se cambió para que pasara.
+- **Commit relacionado:** 7a8e07d (pruebas tal como llegaron) y 86d321f «Revisión de las pruebas generadas por la
+  IA»
+
+### Entrada 13
+
+- **Fecha:** 2026-11-21
+- **Prompt o sugerencia:** En el mismo prompt: «Tarea 2: genera datos de prueba sintéticos y úsalos en un fixture
+  de pytest en tests/conftest.py. Contexto local: propuestas de pruebas para el módulo de pedidos de una papelería
+  de Neiva (Huila, Colombia), con productos y precios en pesos colombianos. [...] Incluye casos difíciles: tildes,
+  ñ [...], apóstrofo, una explicación vacía, una con solo espacios, y un valor en cero [...]. Si incluyes clientes,
+  deben ser ficticios («Cliente Prueba 1») con teléfonos ficticios del tipo 300 000 0000; nada de personas reales.»
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Las 8 propuestas tienen contexto local y todos los casos difíciles pedidos. Se descartaron los
+  fixtures `clientes_ficticios` y `productos_papeleria` porque ninguna prueba los usaba.
+- **Verificación:** Revisé que el cliente sea ficticio («Cliente Prueba 1», 300 000 0001) y que no haya nombres de
+  personas reales. Conté a mano 4 aceptadas, 1 editada y 3 descartadas: el esperado 5 de la prueba que usa el
+  fixture sale de la regla de HU-06 aplicada a esos datos.
+- **Commit relacionado:** 86d321f «Revisión de las pruebas generadas por la IA»
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
-| Aceptadas | 4 |
-| Aceptadas con cambios | 4 |
+| Aceptadas | 5 |
+| Aceptadas con cambios | 6 |
 | Rechazadas | 2 |
 
 ## Errores que atraparon las pruebas
@@ -198,3 +258,18 @@ tuve que reproducir uno por uno antes de aceptarlos, y uno exageraba su severida
 la IA no vio: el nombre corto `ENV~1` de Windows, que comprobé con un `.env` de prueba. También aprendí que el
 agente comete errores al corregir, como el byte de escape en una prueba, y que por eso hay que revisar su diff
 antes de integrarlo.
+
+## Errores que atraparon las pruebas en la semana 7
+
+Ninguna prueba generada falló contra el código. El error lo atrapó romper el código a propósito: con el cambio M6,
+que decide «sin pruebas» antes de validar los datos, `codigo_salida_ejecucion(0, 1, 85.0)` devolvía 1 en lugar de
+`ValueError`, y pasaban las 86 pruebas. Eso mostró un caso que faltaba en la tabla (C-48). Con la prueba nueva, M6
+falla.
+
+## Reflexión de la semana 7
+
+Escribir la regla y la tabla antes de pedir las pruebas hizo que los esperados salieran de las historias y no del
+código. Las decisiones más difíciles fueron las ambigüedades, como qué pasa con una prueba editada sin frase. La IA
+escribió pruebas correctas, pero con redundancias, y romper el código mostró algo que ni la tabla ni la IA
+cubrían: un dato imposible con 0 pruebas. Aprendí que 86 pruebas en verde no prueban nada si no fallan cuando el
+código está mal.

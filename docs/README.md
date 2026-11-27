@@ -9,4 +9,4 @@
 | 4. Revisión | [../revision_seguridad.md](../revision_seguridad.md) | Linter, revisión de seguridad y revisión con IA (semana 6) |
 | 5. Pruebas | [../registro_pruebas.md](../registro_pruebas.md) | Tablas de casos, revisión de las pruebas de la IA y errores introducidos (semana 7) |
 | 6. Operación | [../.github/workflows/pruebas.yml](../.github/workflows/pruebas.yml) | Pipeline de integración continua. El docente no pidió despliegue |
-| Final | [../informe_final.md](../informe_final.md) | Informe final del proyecto integrador (semana 10) |
+| Final | [../informe_final.md](../informe_final.md), [informe_final.pdf](informe_final.pdf) y [diapositivas.pdf](diapositivas.pdf) | Informe final y diapositivas de la sustentación (semana 10) |

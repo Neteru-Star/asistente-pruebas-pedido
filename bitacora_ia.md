@@ -217,12 +217,31 @@ Asistente usado: Claude Code (modelo Claude Opus 5.5), en modo agente, desde la 
   fixture sale de la regla de HU-06 aplicada a esos datos.
 - **Commit relacionado:** 86d321f «Revisión de las pruebas generadas por la IA»
 
+## Semana 10: informe final y sustentación
+
+### Entrada 14
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** Le pasé al asistente la tarea del proyecto integrador y la plantilla del informe final.
+  El asistente propuso crear el pipeline de GitHub Actions que pedía el diseño, reunir en `docs/` los documentos
+  de los módulos 1 a 3 y redactar el borrador del informe final y de las diapositivas, con enlaces a las
+  evidencias del repositorio.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** El docente no pidió despliegue, así que la fase 6 solo tiene el pipeline de integración continua y
+  el informe lo dice. Antes de subir los documentos revisé que no tuvieran correos, teléfonos ni números de
+  documento. En el borrador del informe había dos cifras mal: decía 56 pruebas de `filtrar_envio` (son 44) y 120
+  líneas de código (son unas 220). Las corregí contando con `pytest --collect-only` y `wc -l`.
+- **Verificación:** Un script comprobó que cada archivo y cada commit enlazado en el informe existe en el
+  repositorio. El pipeline corrió en GitHub Actions en Windows, macOS y Linux. Cada caso de la sección 4 tiene su
+  commit y su entrada de bitácora o documento.
+- **Commit relacionado:** commits de la rama `entrega/final`
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
 | Aceptadas | 5 |
-| Aceptadas con cambios | 6 |
+| Aceptadas con cambios | 7 |
 | Rechazadas | 2 |
 
 ## Errores que atraparon las pruebas

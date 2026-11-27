@@ -78,8 +78,9 @@ y «sospechas». El texto completo está en la entrada 7 de [bitacora_ia.md](bit
 
 No hubo falsos positivos completos. Dos hallazgos exageraban su impacto: IA-01 (severidad) e IA-08 (rendimiento).
 
-**Lo que la IA no encontró:** el nombre corto 8.3 de Windows (H-03). Creé un `.env` de prueba: `dir /x` mostró
-el nombre corto `ENV~1` y `cat ENV~1` devolvió el contenido del `.env`. La IA revisó las rutas equivalentes en
+**Lo que la IA no encontró:** el nombre corto 8.3 de Windows (H-03). No lo vio el agente revisor; apareció al
+verificar sus hallazgos con el asistente principal, que creó un `.env` de prueba: `dir /x` mostró el nombre corto
+`ENV~1` y `cat ENV~1` devolvió el contenido del `.env`. La IA revisó las rutas equivalentes en
 Windows (IA-02), pero no los nombres cortos, y `filtrar_envio(["ENV~1"], ["ENV~1"])` los dejaba pasar.
 
 ## 4. Pendientes

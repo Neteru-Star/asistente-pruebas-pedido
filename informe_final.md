@@ -42,12 +42,16 @@ Evidencias: la propuesta del módulo 1 está en
 |---|---|---|---|---|
 | 1. Fundamentos | Evalué un banco de 10 prompts (rol, contexto, tarea, formato y restricciones) y redacté la propuesta del proyecto | Claude Opus 5.5 en claude.ai | [Banco y propuesta](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo1_banco_de_prompts_y_propuesta.docx) | Ejecuté el código de cada respuesta: el prompt 1 original usaba `float` para dinero y no validaba el cupón (calidad 3); con restricciones nuevas pasó a 5 y lo comprobé con pruebas |
 | 2. Requisitos | Guion de la entrevista, extracción de necesidades con cita, historias con Gherkin, RNF y revisión de defectos | Claude Opus 5.5, aplicación de escritorio | [Requisitos y bitácora](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo2_requisitos_y_bitacora.docx) | Busqué las 18 citas palabra por palabra en la transcripción y recalculé los ejemplos ($51.300, $1.178) |
-| 3. Diseño | Matriz de alternativas, diagramas C4 en Mermaid, ADR-001, modelo de datos y comandos | Claude Code (Claude Opus 5.5) | [Diseño y ADR](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo3_diseno_y_adr.docx) | Recalculé la matriz con un script (A 105, B 74, C 70) y probé las 15 625 combinaciones de pesos; rendericé los diagramas; comparé todo con los requisitos de la semana 3 |
+| 3. Diseño | Matriz de alternativas, diagramas C4 en Mermaid, ADR-001, modelo de datos y comandos | Claude Code (Claude Opus 5.5) | [Diseño y ADR](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo3_diseno_y_adr.docx) | Matriz recalculada con un script (A 105, B 74, C 70) y probada con las 15 625 combinaciones de pesos; diagramas renderizados; todo comparado con mis requisitos de la semana 3, que le pasé al asistente |
 | 4. Código | Contrato y pruebas primero de HU-10, implementación, refactor, y revisión de seguridad con un agente revisor independiente | Claude Code en modo agente, rama propia | [archivos.py](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/asistente/archivos.py), [revision_seguridad.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/revision_seguridad.md), [bitácora, entradas 1 a 10](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/bitacora_ia.md) | Commits en rojo, verde y refactor ([e1b6ba6](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/e1b6ba6), [92a51d2](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/92a51d2), [c97bf66](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/c97bf66)); ruff, pip-audit y cada hallazgo de la IA reproducido en Python antes de corregirlo |
 | 5. Pruebas | Pruebas escritas por un agente a partir de la regla y de la tabla de casos, sin ver el código; datos sintéticos | Claude Code con un subagente | [registro_pruebas.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/registro_pruebas.md), [tests/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/tests), [bitácora, entradas 11 a 13](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/bitacora_ia.md) | Las tres preguntas a cada prueba y 14 errores introducidos a propósito ([sección 3 del registro](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/registro_pruebas.md#3-romper-el-código-a-propósito)) |
 | 6. Operación | Pipeline de integración continua que corre ruff, pytest con cobertura mínima de 70 % y pip-audit en Windows, macOS y Linux | Claude Code (Claude Opus 5.5) | [pruebas.yml](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/.github/workflows/pruebas.yml), [ejecuciones del pipeline](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions) | La [ejecución 46031011373](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions/runs/46031011373) quedó en verde en Linux (18 s), macOS (20 s) y Windows (27 s), dentro de los 5 minutos de RNF-02. El docente no pidió despliegue, así que no hay guía de despliegue ni plan de operación |
 
 ## 4. Verificación: lo que la IA hizo mal y cómo lo encontraste
+
+En los casos 1 y 2 la comparación salió de mis propios documentos. En los casos 3 a 5 el asistente principal
+(Claude Code) ejecutó las comprobaciones mientras verificaba el trabajo de otro agente o el suyo propio: mi papel
+fue pedir la verificación, revisar el resultado y decidir qué corregir.
 
 ### Caso 1: la IA inventó un requisito que el cliente contradijo
 
@@ -72,8 +76,8 @@ Evidencias: la propuesta del módulo 1 está en
   tengo 10 historias, no 5. Además faltaba el actor Líder del equipo, que según HU-08 es quien aprueba la
   integración. El flujo también ejecutaba las pruebas después de aceptarlas, cuando HU-07 pide ejecutarlas
   antes.
-- **Cómo lo detecté:** le pasé a la IA mi documento de requisitos de la semana 3 y comparé RNF por RNF, historia
-  por historia y actor por actor.
+- **Cómo lo detecté:** le pasé al asistente mi documento de requisitos de la semana 3 y le pedí revisar las HU.
+  La comparación RNF por RNF, historia por historia y actor por actor mostró las diferencias.
 - **Qué hice:** corregí la matriz, los diagramas, el modelo y los comandos. Queda registrado en la ficha 5 del
   [documento de diseño](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo3_diseno_y_adr.docx),
   commit [7904272](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/7904272).
@@ -85,8 +89,9 @@ Evidencias: la propuesta del módulo 1 está en
   concreta, como que pasaban `papeleria.db-wal` o `.env::$DATA`. Pero dio su revisión por completa.
 - **Qué estaba mal:** en Windows, el nombre corto 8.3 `ENV~1` abre el `.env` real, y
   `filtrar_envio(["ENV~1"], ["ENV~1"])` lo dejaba pasar.
-- **Cómo lo detecté:** creé un `.env` de prueba. `dir /x` mostró el nombre `ENV~1`, y `cat ENV~1` devolvió su
-  contenido.
+- **Cómo lo detecté:** no lo vio el agente revisor, sino el asistente principal (Claude Code) al verificar los
+  hallazgos del revisor. Creó un `.env` de prueba: `dir /x` mostró el nombre `ENV~1` y `cat ENV~1` devolvió su
+  contenido. Decidí corregirlo junto con los demás hallazgos reales.
 - **Qué hice:** la función rechaza ahora los nombres cortos y las rutas con `:`, con pruebas de abuso nuevas.
   Commit [cc0d40c](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/cc0d40c); está en la sección 3
   de [revision_seguridad.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/revision_seguridad.md).
@@ -98,7 +103,8 @@ Evidencias: la propuesta del módulo 1 está en
   (`ESC`) dentro del archivo, en lugar del texto `\x1b`.
 - **Qué estaba mal:** la prueba pasaba, pero ese byte no se ve en el editor ni en el diff, así que nadie podía
   revisarla.
-- **Cómo lo detecté:** al revisar el diff de la rama del agente antes de integrarla. `grep` encontró el byte.
+- **Cómo lo detecté:** en la revisión del diff de la rama antes de integrarla: el mismo asistente lo vio en su
+  diff y `grep` confirmó el byte. Yo aprobé la integración después de esa revisión.
 - **Qué hice:** lo cambié por el texto `\x1b` antes de subir el commit
   [bd7d16f](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/bd7d16f), y lo anoté en la entrada 10
   de la [bitácora](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/bitacora_ia.md).
@@ -110,8 +116,8 @@ Evidencias: la propuesta del módulo 1 está en
   una tenía una aserción que nunca podía fallar sola y otra repetía lo que ya cubrían cuatro casos.
 - **Qué estaba mal:** introduje a propósito el error M6, que decide «sin pruebas» antes de validar los datos. Con
   ese error, `codigo_salida_ejecucion(0, 1, 85.0)` devolvía 1 en lugar de `ValueError`, y pasaban las 86 pruebas.
-- **Cómo lo detecté:** rompiendo el código a propósito con 14 errores, uno a la vez, y revisando cada prueba
-  con las tres preguntas.
+- **Cómo lo detecté:** rompiendo el código a propósito con 14 errores, uno a la vez, con un script que escribió
+  el asistente, y revisando cada prueba con las tres preguntas. Los resultados están en el registro.
 - **Qué hice:** agregué el caso C-48, quité la aserción redundante y descarté la prueba repetida. Las pruebas
   generadas están en el commit [7a8e07d](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/7a8e07d)
   y la revisión en [86d321f](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/86d321f). Detalle en

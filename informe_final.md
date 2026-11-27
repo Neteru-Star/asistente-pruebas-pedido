@@ -1,9 +1,9 @@
 # Informe final del proyecto integrador
 
-Proyecto: Pruebas asistidas por IA para el módulo de pedidos
-Estudiante: David Felipe Deulufeutt Cortinez
-Repositorio: https://github.com/Neteru-Star/asistente-pruebas-pedido
-Fecha: 2026-11-27
+- **Proyecto:** Pruebas asistidas por IA para el módulo de pedidos
+- **Estudiante:** David Felipe Deulufeutt Cortinez
+- **Repositorio:** https://github.com/Neteru-Star/asistente-pruebas-pedido
+- **Fecha:** 2026-11-27
 
 ## 1. Resumen
 
@@ -45,7 +45,7 @@ Evidencias: la propuesta del módulo 1 está en
 | 3. Diseño | Matriz de alternativas, diagramas C4 en Mermaid, ADR-001, modelo de datos y comandos | Claude Code (Claude Opus 5.5) | [Diseño y ADR](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo3_diseno_y_adr.docx) | Recalculé la matriz con un script (A 105, B 74, C 70) y probé las 15 625 combinaciones de pesos; rendericé los diagramas; comparé todo con los requisitos de la semana 3 |
 | 4. Código | Contrato y pruebas primero de HU-10, implementación, refactor, y revisión de seguridad con un agente revisor independiente | Claude Code en modo agente, rama propia | [archivos.py](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/asistente/archivos.py), [revision_seguridad.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/revision_seguridad.md), [bitácora, entradas 1 a 10](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/bitacora_ia.md) | Commits en rojo, verde y refactor ([e1b6ba6](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/e1b6ba6), [92a51d2](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/92a51d2), [c97bf66](https://github.com/Neteru-Star/asistente-pruebas-pedido/commit/c97bf66)); ruff, pip-audit y cada hallazgo de la IA reproducido en Python antes de corregirlo |
 | 5. Pruebas | Pruebas escritas por un agente a partir de la regla y de la tabla de casos, sin ver el código; datos sintéticos | Claude Code con un subagente | [registro_pruebas.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/registro_pruebas.md), [tests/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/tests), [bitácora, entradas 11 a 13](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/bitacora_ia.md) | Las tres preguntas a cada prueba y 14 errores introducidos a propósito ([sección 3 del registro](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/registro_pruebas.md#3-romper-el-código-a-propósito)) |
-| 6. Operación | Pipeline de integración continua que corre ruff, pytest con cobertura mínima de 70 % y pip-audit en Windows, macOS y Linux | Claude Code (Claude Opus 5.5) | [pruebas.yml](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/.github/workflows/pruebas.yml), [ejecuciones del pipeline](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions) | La ejecución en GitHub Actions debe quedar en verde en los tres sistemas (RNF-03). El docente no pidió despliegue, así que no hay guía de despliegue ni plan de operación |
+| 6. Operación | Pipeline de integración continua que corre ruff, pytest con cobertura mínima de 70 % y pip-audit en Windows, macOS y Linux | Claude Code (Claude Opus 5.5) | [pruebas.yml](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/.github/workflows/pruebas.yml), [ejecuciones del pipeline](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions) | La [ejecución 46031011373](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions/runs/46031011373) quedó en verde en Linux (18 s), macOS (20 s) y Windows (27 s), dentro de los 5 minutos de RNF-02. El docente no pidió despliegue, así que no hay guía de despliegue ni plan de operación |
 
 ## 4. Verificación: lo que la IA hizo mal y cómo lo encontraste
 
@@ -119,28 +119,31 @@ Evidencias: la propuesta del módulo 1 está en
 
 ## 5. Estado final del sistema
 
-- **Arquitectura:** CLI en Python dentro del repositorio, elegida frente a una extensión de IDE y a una aplicación
-  web en el ADR-001 por privacidad y control humano. El ADR y los diagramas C4 están en el
-  [documento de diseño](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo3_diseno_y_adr.docx).
-  El código implementa las reglas como funciones del paquete
-  [asistente/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/asistente).
-- **Funcionalidades terminadas** (historias Must de la semana 3):
+**Arquitectura:** CLI en Python dentro del repositorio, elegida frente a una extensión de IDE y a una aplicación
+web en el ADR-001 por privacidad y control humano. El ADR y los diagramas C4 están en el
+[documento de diseño](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/docs/modulo3_diseno_y_adr.docx).
+El código implementa las reglas como funciones del paquete
+[asistente/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/asistente).
 
-  | Historia | Estado |
-  |---|---|
-  | HU-10 Solo se envían archivos permitidos | Terminada: `filtrar_envio`, con 44 pruebas incluidas las de abuso |
-  | HU-06 Aceptar, editar o descartar cada prueba | Terminada como regla: `decidir` y `pruebas_para_enviar` |
-  | HU-01, HU-02 y HU-04 Recibir pruebas propuestas de descuentos, stock y redondeo | Pendientes: dependen del cliente de la API de IA |
+**Funcionalidades terminadas** (historias Must de la semana 3):
 
-  También están terminadas, como reglas, HU-05 (frase obligatoria, Should) y HU-09 (código de salida de la
-  ejecución, Should).
-- **Pruebas:** 87 pruebas en [tests/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/tests),
-  con 100 % de cobertura del paquete `asistente` (75 sentencias). La última ejecución del pipeline está en
-  [GitHub Actions](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions).
-- **Pendientes:** el comando `python -m asistente` y sus subcomandos, el cliente de la API de IA y la creación del
-  PR. No se hicieron porque falta elegir una API con plan gratuito o para estudiantes (pregunta P-09, sin
-  respuesta), y sin ella HU-01, HU-02 y HU-04 no se pueden cumplir. También están pendientes la revisión del
-  contenido de los archivos y los enlaces simbólicos ([pendientes del informe de seguridad](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/revision_seguridad.md#4-pendientes)).
+| Historia | Estado |
+|---|---|
+| HU-10 Solo se envían archivos permitidos | Terminada: `filtrar_envio`, con 44 pruebas incluidas las de abuso |
+| HU-06 Aceptar, editar o descartar cada prueba | Terminada como regla: `decidir` y `pruebas_para_enviar` |
+| HU-01, HU-02 y HU-04 Recibir pruebas propuestas de descuentos, stock y redondeo | Pendientes: dependen del cliente de la API de IA |
+
+También están terminadas, como reglas, HU-05 (frase obligatoria, Should) y HU-09 (código de salida de la
+ejecución, Should).
+
+**Pruebas:** 87 pruebas en [tests/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/tests),
+con 100 % de cobertura del paquete `asistente` (75 sentencias). La última ejecución del pipeline,
+[46031011373](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions/runs/46031011373), pasó en Windows, macOS y Linux.
+
+**Pendientes:** el comando `python -m asistente` y sus subcomandos, el cliente de la API de IA y la creación del
+PR. No se hicieron porque falta elegir una API con plan gratuito o para estudiantes (pregunta P-09, sin
+respuesta), y sin ella HU-01, HU-02 y HU-04 no se pueden cumplir. También están pendientes la revisión del
+contenido de los archivos y los enlaces simbólicos ([pendientes del informe de seguridad](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/revision_seguridad.md#4-pendientes)).
 
 ## 6. Reflexión ética y legal
 
@@ -180,4 +183,4 @@ README y 87 pruebas que dicen qué debe hacer cada función.
 - Documentos de cada módulo: [docs/](https://github.com/Neteru-Star/asistente-pruebas-pedido/tree/main/docs)
 - Informe de revisión de seguridad: [revision_seguridad.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/revision_seguridad.md)
 - Registro de pruebas: [registro_pruebas.md](https://github.com/Neteru-Star/asistente-pruebas-pedido/blob/main/registro_pruebas.md)
-- Pipeline: [GitHub Actions](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions)
+- Pipeline: [GitHub Actions](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions), última ejecución [46031011373](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions/runs/46031011373)

@@ -1,5 +1,7 @@
 # Asistente de pruebas del módulo de pedidos
 
+[![Pruebas](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Neteru-Star/asistente-pruebas-pedido/actions/workflows/pruebas.yml)
+
 ## 1. Qué es
 
 Proyecto final del Seminario de IA aplicada al ciclo de vida del software. Es una herramienta de línea de
@@ -37,7 +39,7 @@ Activa el entorno: en Windows `.venv\Scripts\activate`, y en macOS o Linux `sour
 pip install -r requirements-dev.txt
 ```
 
-`requirements.txt` tiene lo necesario para las pruebas (pytest) y `requirements-dev.txt` agrega el linter y la
+`requirements.txt` tiene lo necesario para las pruebas (pytest y pytest-cov) y `requirements-dev.txt` agrega el linter y la
 auditoría de dependencias (ruff y pip-audit). Todas las versiones están fijadas.
 
 ## 4. Ejecución
@@ -78,6 +80,12 @@ pip-audit -r requirements-dev.txt
 
 La revisión de seguridad de la semana 6 está en [revision_seguridad.md](revision_seguridad.md).
 
+En cada push a `main` y en cada solicitud de integración, GitHub Actions corre ruff, las pruebas con cobertura
+mínima de 70 % y pip-audit en Windows, macOS y Linux ([pruebas.yml](.github/workflows/pruebas.yml)).
+
+El informe final del proyecto está en [informe_final.md](informe_final.md) y en PDF en
+[docs/informe_final.pdf](docs/informe_final.pdf). Los documentos de cada módulo están en [docs/](docs/README.md).
+
 ## 6. Estructura
 
 ```
@@ -92,9 +100,13 @@ asistente-pruebas-pedido/
 │   ├── test_archivos.py      pruebas de filtrar_envio, incluidas las de abuso
 │   ├── test_ejecuciones.py   pruebas de codigo_salida_ejecucion
 │   └── test_revisiones.py    pruebas de decidir y pruebas_para_enviar
+├── .github/workflows/
+│   └── pruebas.yml           pipeline: ruff, pruebas con cobertura y pip-audit
+├── docs/                     documentos de los módulos 1 a 3, informe y diapositivas en PDF
 ├── .env.example              plantilla de variables de entorno, sin valores reales
 ├── .gitignore                ignora .env, bases de datos y el entorno virtual
 ├── bitacora_ia.md            decisiones sobre las sugerencias de la IA
+├── informe_final.md          informe final del proyecto integrador
 ├── LICENSE                   licencia MIT
 ├── pyproject.toml            configuración de ruff
 ├── pytest.ini                configuración de pytest
